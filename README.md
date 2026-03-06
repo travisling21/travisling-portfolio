@@ -1,90 +1,122 @@
-# React + Vite + Hono + Cloudflare Workers
+# Travis Ling — Portfolio
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/cloudflare/templates/tree/main/vite-react-template)
+A dark, minimal professional portfolio built with **React + Vite + Hono** deployed on **Cloudflare Workers**.
 
-This template provides a minimal setup for building a React application with TypeScript and Vite, designed to run on Cloudflare Workers. It features hot module replacement, ESLint integration, and the flexibility of Workers deployments.
+---
 
-![React + TypeScript + Vite + Cloudflare Workers](https://imagedelivery.net/wSMYJvS3Xw-n339CbDyDIA/fc7b4b62-442b-4769-641b-ad4422d74300/public)
+## 🚀 Quick Start
 
-<!-- dash-content-start -->
+### 1. Prerequisites
 
-🚀 Supercharge your web development with this powerful stack:
+- [Node.js](https://nodejs.org/) v18+
+- [Cloudflare account](https://dash.cloudflare.com/sign-up) (free)
+- Wrangler CLI authenticated
 
-- [**React**](https://react.dev/) - A modern UI library for building interactive interfaces
-- [**Vite**](https://vite.dev/) - Lightning-fast build tooling and development server
-- [**Hono**](https://hono.dev/) - Ultralight, modern backend framework
-- [**Cloudflare Workers**](https://developers.cloudflare.com/workers/) - Edge computing platform for global deployment
-
-### ✨ Key Features
-
-- 🔥 Hot Module Replacement (HMR) for rapid development
-- 📦 TypeScript support out of the box
-- 🛠️ ESLint configuration included
-- ⚡ Zero-config deployment to Cloudflare's global network
-- 🎯 API routes with Hono's elegant routing
-- 🔄 Full-stack development setup
-- 🔎 Built-in Observability to monitor your Worker
-
-Get started in minutes with local development or deploy directly via the Cloudflare dashboard. Perfect for building modern, performant web applications at the edge.
-
-<!-- dash-content-end -->
-
-## Getting Started
-
-To start a new project with this template, run:
+### 2. Scaffold the Cloudflare template
 
 ```bash
-npm create cloudflare@latest -- --template=cloudflare/templates/vite-react-template
+npm create cloudflare@latest -- travis-portfolio \
+  --template=cloudflare/templates/react-vite-hono
+cd travis-portfolio
 ```
 
-A live deployment of this template is available at:
-[https://react-vite-template.templates.workers.dev](https://react-vite-template.templates.workers.dev)
+### 3. Replace with portfolio files
 
-## Development
+Copy all files from this folder into the scaffolded project, overwriting the defaults:
 
-Install dependencies:
+```
+src/App.tsx        ← main portfolio component
+src/main.tsx       ← React entry point
+src/index.css      ← global styles + theme
+worker/index.ts    ← Hono API worker
+index.html         ← HTML shell
+public/favicon.svg ← custom favicon
+wrangler.toml      ← Cloudflare config
+```
+
+### 4. Install dependencies
 
 ```bash
 npm install
 ```
 
-Start the development server with:
+### 5. Run locally
 
 ```bash
 npm run dev
 ```
 
-Your application will be available at [http://localhost:5173](http://localhost:5173).
+Opens at `http://localhost:5173` — hot reload included.
 
-## Production
+---
 
-Build your project for production:
+## ☁️ Deploy to Cloudflare
 
-```bash
-npm run build
-```
-
-Preview your build locally:
+### Authenticate Wrangler (first time only)
 
 ```bash
-npm run preview
+npx wrangler login
 ```
 
-Deploy your project to Cloudflare Workers:
+### Deploy
 
 ```bash
-npm run build && npm run deploy
+npm run deploy
 ```
 
-Monitor your workers:
+Your site will be live at:
+`https://travis-ling-portfolio.<your-subdomain>.workers.dev`
 
-```bash
-npx wrangler tail
+### Custom Domain (optional)
+
+1. Go to [Cloudflare Dashboard](https://dash.cloudflare.com)
+2. Workers & Pages → your worker → Settings → Triggers
+3. Add a custom domain (e.g. `travisling.dev`)
+
+---
+
+## 🗂️ Project Structure
+
+```
+travis-portfolio/
+├── public/
+│   └── favicon.svg
+├── src/
+│   ├── App.tsx         ← all portfolio sections & data
+│   ├── main.tsx
+│   └── index.css       ← CSS variables & global styles
+├── worker/
+│   └── index.ts        ← Hono backend (API routes + static asset serving)
+├── index.html
+├── package.json
+├── vite.config.ts
+├── wrangler.toml
+└── tsconfig.json
 ```
 
-## Additional Resources
+---
 
-- [Cloudflare Workers Documentation](https://developers.cloudflare.com/workers/)
-- [Vite Documentation](https://vitejs.dev/guide/)
-- [React Documentation](https://reactjs.org/)
-- [Hono Documentation](https://hono.dev/)
+## ✏️ Customization
+
+All content lives in **`src/App.tsx`** at the top of the file — just edit the data arrays:
+
+| Variable         | What it controls             |
+|------------------|------------------------------|
+| `EXPERIENCE`     | Job history + bullet points  |
+| `SKILL_GROUPS`   | Technical skill categories   |
+| `CERTS`          | Certifications list          |
+| `NAV_LINKS`      | Navigation items             |
+
+Theme colors are in **`src/index.css`** under `:root { ... }`.
+
+---
+
+## 🔧 API Routes (Hono Worker)
+
+| Route              | Response                        |
+|--------------------|---------------------------------|
+| `GET /api/health`  | `{ status: "ok", timestamp }` |
+| `GET /api/contact-info` | Contact details JSON      |
+| `GET *`            | Serves static React app         |
+
+Add new API routes in `worker/index.ts`.
