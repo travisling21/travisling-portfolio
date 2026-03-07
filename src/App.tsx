@@ -300,14 +300,36 @@ function About() {
   return (
     <Section id="about" label="About">
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "3rem" }}>
-        <div>
+        {/* Left column: photo + bio */}
+        <div style={{ display: "flex", flexDirection: "column", gap: "1.75rem" }}>
+          {/* Headshot */}
+          <div style={{ position: "relative", width: "fit-content" }}>
+            <div style={{
+              width: "180px", height: "180px", borderRadius: "4px",
+              overflow: "hidden", border: "1px solid var(--border)",
+              position: "relative", zIndex: 1,
+            }}>
+              <img
+                src="/headshot.jpg"
+                alt="Travis Ling"
+                style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", display: "block" }}
+              />
+            </div>
+            {/* Accent offset border */}
+            <div style={{
+              position: "absolute", top: "8px", left: "8px",
+              width: "180px", height: "180px", borderRadius: "4px",
+              border: "1px solid var(--accent-dim)", zIndex: 0,
+            }} />
+          </div>
+
           <p style={{ color: "var(--text)", lineHeight: 1.85, fontSize: "0.97rem" }}>
             I'm a CISSP-certified Security Analyst based in Kingsport, TN, with over six years of hands-on
             experience defending a large retail enterprise. I serve as the primary administrator for
             SentinelOne EDR/XDR and own the Rapid7 InsightVM vulnerability management program from scanning
             through remediation tracking.
           </p>
-          <p style={{ color: "var(--text)", lineHeight: 1.85, fontSize: "0.97rem", marginTop: "1.25rem" }}>
+          <p style={{ color: "var(--text)", lineHeight: 1.85, fontSize: "0.97rem" }}>
             My work spans incident response, security audits, compliance alignment (PCI DSS, HIPAA, NIST CSF),
             and mentoring junior analysts. I thrive at the intersection of strategy and execution — building
             the policies and then making sure they hold up in production.
